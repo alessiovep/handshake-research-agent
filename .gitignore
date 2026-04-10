@@ -2,3 +2,4 @@ node_modules/
 dist/
 .env
 outputs/*.intermediate.json
+CLAUDE.md
