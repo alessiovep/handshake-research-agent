@@ -1,0 +1,21 @@
+{
+  "name": "handshake-research-agent",
+  "version": "1.0.0",
+  "description": "CLI research agent voor het Handshake QR Registration System",
+  "private": true,
+  "scripts": {
+    "start": "ts-node src/index.ts",
+    "build": "tsc",
+    "research": "ts-node src/index.ts",
+    "verify": "ts-node src/index.ts --verify-only",
+    "report": "ts-node src/index.ts --report-only"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.87.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.3.3"
+  }
+}
