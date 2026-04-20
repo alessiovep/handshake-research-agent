@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Literatuuronderzoek — Handshake QR Registration System</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background: #f5f7fa; color: #1a1a2e; line-height: 1.6; }
+    .header { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); color: white; padding: 2rem 2rem 1.5rem; }
+    .header h1 { font-size: 1.8rem; margin-bottom: 0.3rem; }
+    .header .subtitle { opacity: 0.85; font-size: 0.95rem; }
+    .header .score-badge { display: inline-block; background: rgba(255,255,255,0.15); border-radius: 8px; padding: 0.5rem 1rem; margin-top: 1rem; font-size: 1.2rem; font-weight: 600; }
+    .nav { display: flex; gap: 0; background: #16213e; padding: 0 1rem; overflow-x: auto; }
+    .nav button { background: none; border: none; color: rgba(255,255,255,0.7); padding: 0.75rem 1.25rem; cursor: pointer; font-size: 0.9rem; border-bottom: 3px solid transparent; white-space: nowrap; transition: all 0.2s; }
+    .nav button:hover { color: white; background: rgba(255,255,255,0.05); }
+    .nav button.active { color: white; border-bottom-color: #e94560; font-weight: 600; }
+    .content { max-width: 960px; margin: 2rem auto; padding: 0 1.5rem; }
+    .tab { display: none; }
+    .tab.active { display: block; }
+    .card { background: white; border-radius: 10px; padding: 1.5rem; margin-bottom: 1.25rem; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+    .card h2 { color: #1a1a2e; font-size: 1.3rem; margin-bottom: 0.75rem; }
+    .card h3 { color: #16213e; font-size: 1.1rem; margin-bottom: 0.5rem; }
+    .badge { display: inline-block; padding: 0.2rem 0.6rem; border-radius: 12px; font-size: 0.8rem; font-weight: 600; }
+    .badge-sterk { background: #d4edda; color: #155724; }
+    .badge-voldoende { background: #fff3cd; color: #856404; }
+    .badge-zwak { background: #f8d7da; color: #721c24; }
+    .badge-warning { background: #fff3cd; color: #856404; }
+    .badge-fail { background: #f8d7da; color: #721c24; }
+    .badge-ok { background: #d4edda; color: #155724; }
+    .source-item { border-left: 4px solid #e0e0e0; padding: 0.75rem 1rem; margin-bottom: 0.75rem; }
+    .source-item.sterk { border-left-color: #28a745; }
+    .source-item.voldoende { border-left-color: #ffc107; }
+    .source-item.zwak { border-left-color: #dc3545; }
+    .meta { color: #666; font-size: 0.85rem; }
+    .craap-bar { display: flex; gap: 0.5rem; margin-top: 0.4rem; flex-wrap: wrap; }
+    .craap-bar span { font-size: 0.8rem; background: #f0f0f0; padding: 0.15rem 0.5rem; border-radius: 4px; }
+    .key-finding { padding: 0.4rem 0; padding-left: 1.2rem; position: relative; }
+    .key-finding::before { content: "→"; position: absolute; left: 0; color: #e94560; font-weight: bold; }
+    .synthese { background: #f8f9fa; border-radius: 6px; padding: 1rem; margin-bottom: 1rem; font-style: italic; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.9rem; }
+    th { background: #f0f0f0; padding: 0.6rem; text-align: left; font-weight: 600; }
+    td { padding: 0.6rem; border-bottom: 1px solid #eee; }
+    .removed { opacity: 0.7; text-decoration: line-through; }
+    @media print { .nav { display: none; } .tab { display: block !important; page-break-before: always; } .header { print-color-adjust: exact; -webkit-print-color-adjust: exact; } }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>Literatuuronderzoek — Handshake QR Registration System</h1>
+    <div class="subtitle">Gegenereerd op 14/4/2026 | Hoofdvraag: Hoe kan een betrouwbaar en veilig QR-registratiesysteem worden ontworpen?</div>
+    <div class="score-badge">Betrouwbaarheidsscore: 0/100</div>
+  </div>
+  <div class="nav">
+    <button onclick="showTab('gdpr')" id="btn-gdpr" class="active">Deelvraag 1</button>
+    <button onclick="showTab('summary')" id="btn-summary">Samenvatting</button>
+    <button onclick="showTab('verification')" id="btn-verification">Verificatie</button>
+  </div>
+  <div class="content">
+    
+      <div class="tab active" id="tab-gdpr">
+        <div class="card">
+          <h2>Deelvraag 3 — GDPR &amp; persoonsgegevens</h2>
+          <p class="meta">Welke beveiligingsmaatregelen zijn nodig om persoonsgegevens conform de GDPR-wetgeving te verwerken en op te slaan?</p>
+        </div>
+        <div class="card">
+          <h2>Synthese</h2>
+          <div class="synthese">Om persoonsgegevens conform de GDPR te verwerken en op te slaan, moeten organisaties zowel technische als organisatorische maatregelen (TOM) implementeren op basis van een risicoanalyse, zoals voorgeschreven in artikel 32 AVG. Concrete technische maatregelen omvatten encryptie, pseudonimisering, tweefactorauthenticatie, firewalls en toegangscontrole, terwijl organisatorische maatregelen bestaan uit verwerkingsregisters, dataverwerkingsovereenkomsten met derden, regelmatige audits en personeelstraining. Het principe van 'Privacy by Design and by Default' (artikel 25 GDPR) vereist dat gegevensbescherming vanaf de ontwerpfase wordt ingebouwd in systemen en processen, niet achteraf. Daarnaast geldt een strikte dataminimalisatieplicht waarbij enkel noodzakelijke persoonsgegevens worden verzameld, gecombineerd met een gedocumenteerde wettelijke grondslag voor elke verwerking en heldere bewaartermijnen. Bij een datalek rust op de verwerkingsverantwoordelijke een meldplicht binnen 72 uur bij de toezichthoudende autoriteit, waarbij niet-naleving kan leiden tot boetes die oplopen tot miljoenen euro's.</div>
+          <h2>Key Findings</h2>
+          <div class="key-finding">Artikel 32 GDPR verplicht organisaties tot passende technische maatregelen zoals encryptie, pseudonimisering, tweefactorauthenticatie en firewalls, waarbij de concrete invulling wordt bepaald door een risicogebaseerde aanpak die rekening houdt met de aard en omvang van de gegevensverwerking.</div>
+<div class="key-finding">Privacy by Design (artikel 25 GDPR) vereist dat technische en organisatorische beveiligingsmaatregelen reeds bij de systeemarchitectuur worden geïntegreerd; achteraf privacy inbouwen is niet alleen non-compliant, maar ook 10 tot 15 keer duurder dan het van begin af aan meenemen in het ontwerp.</div>
+<div class="key-finding">Dataminimalisatie is een fundamenteel GDPR-principe: organisaties mogen uitsluitend persoonsgegevens verzamelen die strikt noodzakelijk zijn voor het opgegeven verwerkingsdoel, en elke verwerking dient te berusten op een gedocumenteerde wettelijke grondslag.</div>
+<div class="key-finding">Vendorbeheer en contractuele databeschermingsclausules zijn verplicht: bij het inschakelen van externe verwerkers moeten schriftelijke dataverwerkingsovereenkomsten worden afgesloten, en organisaties zijn verantwoordelijk voor de GDPR-naleving van hun leveranciersketen.</div>
+<div class="key-finding">Bij een datalek met persoonsgegevens geldt een meldplicht binnen 72 uur bij de toezichthoudende autoriteit; de handhaving neemt sterk toe, wat in 2023 resulteerde in €1,2 miljard aan GDPR-boetes, wat het financiële risico van non-compliance concreet illustreert.</div>
+        </div>
+        <div class="card">
+          <h2>Bronnen (24)</h2>
+          
+        <div class="source-item sterk">
+          <h3>Guidelines 4/2019 on Article 25 Data Protection by Design and by Default (EDPB) <span class="badge badge-sterk">23/25 Sterk</span> <span class="badge badge-warning">⚠️ Verificatie warning</span></h3>
+          <div class="meta">
+            <a href="https://www.edpb.europa.eu/sites/default/files/files/file1/edpb_guidelines_201904_dataprotection_by_design_and_by_default_v2.0_en.pdf" target="_blank">https://www.edpb.europa.eu/sites/default/files/files/file1/edpb_guidelines_201904_dataprotection_by_design_and_by_default_v2.0_en.pdf</a><br>
+            Auteur: European Data Protection Board (EDPB) | Jaar: 2019
+          </div>
+          <p style="margin-top:0.5rem">Gezaghebbende officiële richtlijnen van de Europese toezichthoudende autoriteit over de implementatie van Privacy by Design en de vereiste beveiligingsmaatregelen conform GDPR.</p>
+          <div class="craap-bar">
+            <span>Currency: 3</span>
+            <span>Relevance: 5</span>
+            <span>Authority: 5</span>
+            <span>Accuracy: 5</span>
+            <span>Purpose: 5</span>
+          </div>
+        </div>
+
+        <div class="source-item sterk">
+          <h3>Privacy by Design - General Data Protection Regulation (GDPR) <span class="badge badge-sterk">22/25 Sterk</span> <span class="badge badge-warning">⚠️ Verificatie warning</span></h3>
+          <div class="meta">
+            <a href="https://gdpr-info.eu/issues/privacy-by-design/" target="_blank">https://gdpr-info.eu/issues/privacy-by-design/</a><br>
+            Jaar: 2024
+          </div>
+          <p style="margin-top:0.5rem">Directe bespreking van het Privacy by Design-principe in de context van de GDPR, met verwijzing naar technische maatregelen voor de beveiliging van persoonsgegevens.</p>
+          <div class="craap-bar">
+            <span>Currency: 5</span>
+            <span>Relevance: 5</span>
+            <span>Authority: 4</span>
+            <span>Accuracy: 4</span>
+            <span>Purpose: 4</span>
+          </div>
+        </div>
+
+        <div class="source-item sterk">
+          <h3>AVG &amp; AP: beveiliging persoonsgegevens topprioriteit? <span class="badge badge-sterk">21/25 Sterk</span> <span class="badge badge-warning">⚠️ Verificatie warning</span></h3>
+          <div class="meta">
+            <a href="https://www.hekkelman.nl/kennis/avg-ap-deel-3-beveiliging-persoonsgegevens-topprioriteit/" target="_blank">https://www.hekkelman.nl/kennis/avg-ap-deel-3-beveiliging-persoonsgegevens-topprioriteit/</a><br>
+            Jaar: 2025
+          </div>
+          <p style="margin-top:0.5rem">Zeer relevant: biedt een actueel en juridisch onderbouwd overzicht van de AVG-beveiligingseisen, inclusief praktijkvoorbeelden en een checklist — direct toepasbaar voor een IT-project dat persoonsgegevens verwerkt.</p>
+          <div class="craap-bar">
+            <span>Currency: 5</span>
+            <span>Relevance: 5</span>
+            <span>Authority: 3</span>
+            <span>Accuracy: 4</span>
+            <span>Purpose: 4</span>
+          </div>
+        </div>
+
+        <div class="source-item sterk">
+          <h3>AVG: hoe beveilig ik mijn data op een correcte manier? – Onderzoektips UGent <span class="badge badge-sterk">21/25 Sterk</span></h3>
+          <div class="meta">
+            <a href="https://onderzoektips.ugent.be/nl/tips/00001873/" target="_blank">https://onderzoektips.ugent.be/nl/tips/00001873/</a><br>
+            
+          </div>
+          <p style="margin-top:0.5rem">Bijzonder relevant voor een Belgische hogeschoolcontext: afkomstig van een Belgische universiteit en gericht op onderzoekers, met concrete instructies voor AVG-conforme dataopslag en -verwerking.</p>
+          <div class="craap-bar">
+            <span>Currency: 3</span>
+            <span>Relevance: 5</span>
+            <span>Authority: 4</span>
+            <span>Accuracy: 4</span>
+            <span>Purpose: 5</span>
+          </div>
+        </div>
+
+        <div class="source-item voldoende">
+          <h3>Technical Measures for GDPR Compliance: What Exactly Needs to Be Done? <span class="badge badge-voldoende">19/25 Voldoende</span> <span class="badge badge-warning">⚠️ Verificatie warning</span></h3>
+          <div class="meta">
+            <a href="https://legalitgroup.com/en/technical-measures-for-gdpr-compliance-what-exactly-needs-to-be-done/" target="_blank">https://legalitgroup.com/en/technical-measures-for-gdpr-compliance-what-exactly-needs-to-be-done/</a><br>
+            Auteur: Legal IT Group | Jaar: 2025
+          </div>
+          <p style="margin-top:0.5rem">Praktische en juridische uitleg over welke technische maatregelen nodig zijn voor GDPR-conformiteit, met verwijzing naar specifieke wetsartikelen en concrete beveiligingsmaatregelen.</p>
+          <div class="craap-bar">
+            <span>Currency: 5</span>
+            <span>Relevance: 5</span>
+            <span>Authority: 3</span>
+            <span>Accuracy: 3</span>
+            <span>Purpose: 3</span>
+          </div>
+        </div>
+
+        <div class="source-item voldoende">
+          <h3>GDPR: A Guide to its Technical and Organisational Measures <span class="badge badge-voldoende">19/25 Voldoende</span> <span class="badge badge-warning">⚠️ Verificatie warning</span></h3>
+          <div class="meta">
+            <a href="https://www.dqmgrc.com/blog/gdpr-a-guide-to-its-technical-and-organisational-measures" target="_blank">https://www.dqmgrc.com/blog/gdpr-a-guide-to-its-technical-and-organisational-measures</a><br>
+            Auteur: DQM GRC | Jaar: 2025
+          </div>
+          <p style="margin-top:0.5rem">Uitgebreide praktijkgids over TOM's binnen de GDPR, relevant voor het bepalen van concrete beveiligingsmaatregelen voor de verwerking en opslag van persoonsgegevens.</p>
+          <div class="craap-bar">
+            <span>Currency: 5</span>
+            <span>Relevance: 5</span>
+            <span>Authority: 3</span>
+            <span>Accuracy: 3</span>
+            <span>Purpose: 3</span>
+          </div>
+        </div>
+
+        <div class="source-item voldoende">
+          <h3>What Are GDPR Technical and Organisational Measures? <span class="badge badge-voldoende">19/25 Voldoende</span> <span class="badge badge-warning">⚠️ Verificatie warning</span></h3>
+          <div class="meta">
+            <a href="https://www.knowyourcompliance.com/gdpr-technical-organisational-measures/" target="_blank">https://www.knowyourcompliance.com/gdpr-technical-organisational-measures/</a><br>
+            Auteur: Know Your Compliance | Jaar: 2026
+          </div>
+          <p style="margin-top:0.5rem">Toegankelijk overzicht van zowel technische als organisatorische maatregelen die vereist zijn onder de GDPR, bruikbaar als startpunt voor IT-projecten die persoonsgegevens verwerken.</p>
+          <div class="craap-bar">
+            <span>Currency: 5</span>
+            <span>Relevance: 5</span>
+            <span>Authority: 3</span>
+            <span>Accuracy: 3</span>
+            <span>Purpose: 3</span>
+          </div>
+        </div>
+
+        <div class="source-item voldoende">
+          <h3>Privacy by Design &amp; Default (GDPR): Implementation Guide <span class="badge badge-voldoende">19/25 Voldoende</span></h3>
+          <div class="meta">
+            <a href="https://secureprivacy.ai/blog/privacy-by-design-gdpr-2025" target="_blank">https://secureprivacy.ai/blog/privacy-by-design-gdpr-2025</a><br>
+            Auteur: Secure Privacy | Jaar: 2025
+          </div>
+          <p style="margin-top:0.5rem">Actuele implementatiegids met aandacht voor verplichte documentatie, DPIA's en recente handhavingspraktijken, relevant voor GDPR-conforme opslag en verwerking van persoonsgegevens.</p>
+          <div class="craap-bar">
+            <span>Currency: 5</span>
+            <span>Relevance: 5</span>
+            <span>Authority: 3</span>
+            <span>Accuracy: 3</span>
+            <span>Purpose: 3</span>
+          </div>
+        </div>
+
+        <div class="source-item voldoende">
+          <h3>Beveiliging van persoonsgegevens – Privacy Zeker <span class="badge badge-voldoende">18/25 Voldoende</span></h3>
+          <div class="meta">
+            <a href="https://privacyzeker.nl/avg-privacy-kennisbank/beveiliging-van-persoonsgegevens/" target="_blank">https://privacyzeker.nl/avg-privacy-kennisbank/beveiliging-van-persoonsgegevens/</a><br>
+            Jaar: 2020
+          </div>
+          <p style="margin-top:0.5rem">Relevant: verduidelijkt het 'passend'-begrip uit de AVG en biedt een toegankelijk kader voor IT-studenten die beveiligingsmaatregelen moeten onderbouwen in een hogeschoolproject.</p>
+          <div class="craap-bar">
+            <span>Currency: 3</span>
+            <span>Relevance: 5</span>
+            <span>Authority: 3</span>
+            <span>Accuracy: 3</span>
+            <span>Purpose: 4</span>
+          </div>
+        </div>
+
+        <div class="source-item voldoende">
+          <h3>Privacybeleid op uw website: wat is verplicht volgens de AVG – Law &amp; More <span class="badge badge-voldoende">18/25 Voldoende</span> <span class="badge badge-warning">⚠️ Verificatie warning</span></h3>
+          <div class="meta">
+            <a href="https://lawandmore.nl/nieuws/privacybeleid-op-uw-website-wat-is-verplicht-volgens-de-avg/" target="_blank">https://lawandmore.nl/nieuws/privacybeleid-op-uw-website-wat-is-verplicht-volgens-de-avg/</a><br>
+            Jaar: 2025
+          </div>
+          <p style="margin-top:0.5rem">Relevant: vermeldt expliciet QR-codes in een AVG-context en behandelt de beveiligings- en transparantieverplichtingen bij het online verwerken van persoonsgegevens — sluit direct aan bij de onderzoeksvraag.</p>
+          <div class="craap-bar">
+            <span>Currency: 5</span>
+            <span>Relevance: 4</span>
+            <span>Authority: 3</span>
+            <span>Accuracy: 3</span>
+            <span>Purpose: 3</span>
+          </div>
+        </div>
+
+        <div class="source-item voldoende">
+          <h3>Kamervragen 2019–2020 nr. 629: QR-code op paspoorten en AVG – Officiële bekendmakingen <span class="badge badge-voldoende">18/25 Voldoende</span> <span class="badge badge-warning">⚠️ Verificatie warning</span></h3>
+          <div class="meta">
+            <a href="https://zoek.officielebekendmakingen.nl/ah-tk-20192020-629.html" target="_blank">https://zoek.officielebekendmakingen.nl/ah-tk-20192020-629.html</a><br>
+            Jaar: 2019
+          </div>
+          <p style="margin-top:0.5rem">Relevant als primaire overheidsbron: biedt juridische en beleidsmatige context over de combinatie van QR-codes en AVG-conformiteit, wat direct aansluit bij de onderzoeksvraag over QR-codeverwerking van persoonsgegevens.</p>
+          <div class="craap-bar">
+            <span>Currency: 3</span>
+            <span>Relevance: 3</span>
+            <span>Authority: 4</span>
+            <span>Accuracy: 4</span>
+            <span>Purpose: 4</span>
+          </div>
+        </div>
+
+        <div class="source-item voldoende">
+          <h3>Technical and Organizational Measures GDPR <span class="badge badge-voldoende">18/25 Voldoende</span></h3>
+          <div class="meta">
+            <a href="https://www.planitprima.com/en/blog/technical-and-organizational-measures-2/" target="_blank">https://www.planitprima.com/en/blog/technical-and-organizational-measures-2/</a><br>
+            Auteur: PlanitPrima | Jaar: 2025
+          </div>
+          <p style="margin-top:0.5rem">Praktische checklist en uitleg van TOM's conform GDPR artikel 32, direct toepasbaar in een IT-project dat persoonsgegevens verwerkt en opslaat.</p>
+          <div class="craap-bar">
+            <span>Currency: 5</span>
+            <span>Relevance: 5</span>
+            <span>Authority: 2</span>
+            <span>Accuracy: 3</span>
+            <span>Purpose: 3</span>
+          </div>
+        </div>
+
+        <div class="source-item voldoende">
+          <h3>Navigating Global Data Privacy in Event Tech: GDPR, CCPA &amp; Compliance Strategies for 2026 <span class="badge badge-voldoende">17/25 Voldoende</span> <span class="badge badge-warning">⚠️ Verificatie warning</span></h3>
+          <div class="meta">
+            <a href="https://www.ticketfairy.com/blog/navigating-global-data-privacy-in-event-tech-gdpr-ccpa-compliance-strategies-for-2026" target="_blank">https://www.ticketfairy.com/blog/navigating-global-data-privacy-in-event-tech-gdpr-ccpa-compliance-strategies-for-2026</a><br>
+            Jaar: 2026
+          </div>
+          <p style="margin-top:0.5rem">Zeer relevant: behandelt zowel technische beveiligingsmaatregelen (encryptie, toegangscontrole) als organisatorische GDPR-principes (dataminimalisatie, transparantie) specifiek in de context van evenementenregistratie en persoonsgegevensverwerking.</p>
+          <div class="craap-bar">
+            <span>Currency: 5</span>
+            <span>Relevance: 4</span>
+            <span>Authority: 2</span>
+            <span>Accuracy: 3</span>
+            <span>Purpose: 3</span>
+          </div>
+        </div>
+
+        <div class="source-item voldoende">
+          <h3>GDPR-Compliant Event Data: Attendee Insights That Work 2025 <span class="badge badge-voldoende">17/25 Voldoende</span> <span class="badge badge-warning">⚠️ Verificatie warning</span></h3>
+          <div class="meta">
+            <a href="https://piratex.com/blog/event-data-privacy-gdpr/" target="_blank">https://piratex.com/blog/event-data-privacy-gdpr/</a><br>
+            Jaar: 2025
+          </div>
+          <p style="margin-top:0.5rem">Relevant voor de onderzoeksvraag omdat het een overzicht geeft van zowel verplichte beveiligings- en nalevingsmaatregelen (toestemmingsbeheer, bewaartermijnen, derdenbeheer) als concrete risico's bij non-compliance specifiek voor registratiesystemen.</p>
+          <div class="craap-bar">
+            <span>Currency: 5</span>
+            <span>Relevance: 4</span>
+            <span>Authority: 2</span>
+            <span>Accuracy: 3</span>
+            <span>Purpose: 3</span>
+          </div>
+        </div>
+
+        <div class="source-item voldoende">
+          <h3>GDPR Practices in Attendee Data Collection for Events <span class="badge badge-voldoende">17/25 Voldoende</span> <span class="badge badge-warning">⚠️ Verificatie warning</span></h3>
+          <div class="meta">
+            <a href="https://www.fielddrive.com/blog/gdpr-event-data-collection" target="_blank">https://www.fielddrive.com/blog/gdpr-event-data-collection</a><br>
+            Jaar: 2024
+          </div>
+          <p style="margin-top:0.5rem">Relevant omdat het een praktisch en gedetailleerd overzicht biedt van beveiligingsmaatregelen (toegangscontrole, encryptie-afspraken met derden, audits) en organisatorische verplichtingen bij de verwerking van persoonsgegevens in een registratiecontext.</p>
+          <div class="craap-bar">
+            <span>Currency: 5</span>
+            <span>Relevance: 4</span>
+            <span>Authority: 2</span>
+            <span>Accuracy: 3</span>
+            <span>Purpose: 3</span>
+          </div>
+        </div>
+
+        <div class="source-item voldoende">
+          <h3>GDPR Compliance for Events <span class="badge badge-voldoende">17/25 Voldoende</span> <span class="badge badge-warning">⚠️ Verificatie warning</span></h3>
+          <div class="meta">
+            <a href="https://gdprlocal.com/gdpr-compliance-for-events/" target="_blank">https://gdprlocal.com/gdpr-compliance-for-events/</a><br>
+            Jaar: 2025
+          </div>
+          <p style="margin-top:0.5rem">Zeer relevant: biedt een uitgebreid en praktisch compliance-kader met expliciete aandacht voor zowel technische beveiligingsmaatregelen als procedurele verplichtingen (DPO, incidentrespons, auditbeleid) conform de GDPR.</p>
+          <div class="craap-bar">
+            <span>Currency: 5</span>
+            <span>Relevance: 4</span>
+            <span>Authority: 2</span>
+            <span>Accuracy: 3</span>
+            <span>Purpose: 3</span>
+          </div>
+        </div>
+
+        <div class="source-item voldoende">
+          <h3>GDPR Compliance For Events, Including Attendee Lists and Name Tags <span class="badge badge-voldoende">16/25 Voldoende</span> <span class="badge badge-warning">⚠️ Verificatie warning</span></h3>
+          <div class="meta">
+            <a href="https://www.termsfeed.com/blog/gdpr-compliance-events-attendee-lists-name-tags/" target="_blank">https://www.termsfeed.com/blog/gdpr-compliance-events-attendee-lists-name-tags/</a><br>
+            Jaar: 2026
+          </div>
+          <p style="margin-top:0.5rem">Relevant voor de onderzoeksvraag omdat het de juridische grondslagen en verwerkingsbeginselen van de GDPR concreet toepast op registratieprocessen, inclusief minder voor de hand liggende gegevensbronnen zoals tracking-elementen.</p>
+          <div class="craap-bar">
+            <span>Currency: 5</span>
+            <span>Relevance: 3</span>
+            <span>Authority: 2</span>
+            <span>Accuracy: 3</span>
+            <span>Purpose: 3</span>
+          </div>
+        </div>
+
+        <div class="source-item voldoende">
+          <h3>5 Years GDPR: Recent Changes in the Event Industry <span class="badge badge-voldoende">16/25 Voldoende</span> <span class="badge badge-warning">⚠️ Verificatie warning</span></h3>
+          <div class="meta">
+            <a href="https://www.sweap.io/en/blog/gdpr-events" target="_blank">https://www.sweap.io/en/blog/gdpr-events</a><br>
+            Jaar: 2024
+          </div>
+          <p style="margin-top:0.5rem">Relevant voor de onderzoeksvraag omdat het specifiek ingaat op beveiligingsmaatregelen voor moderne (virtuele) registratieplatformen, inclusief beveiligde dataoverdracht, toegangsbeperking en protocollen voor incidentrespons conform GDPR.</p>
+          <div class="craap-bar">
+            <span>Currency: 5</span>
+            <span>Relevance: 3</span>
+            <span>Authority: 2</span>
+            <span>Accuracy: 3</span>
+            <span>Purpose: 3</span>
+          </div>
+        </div>
+
+        <div class="source-item voldoende">
+          <h3>GDPR for Events: A Practical Guide for 2025 <span class="badge badge-voldoende">15/25 Voldoende</span> <span class="badge badge-warning">⚠️ Verificatie warning</span></h3>
+          <div class="meta">
+            <a href="https://www.cvent.com/en/blog/events/gdpr-events-guide" target="_blank">https://www.cvent.com/en/blog/events/gdpr-events-guide</a><br>
+            Jaar: 2026
+          </div>
+          <p style="margin-top:0.5rem">Relevant omdat het concrete technische en organisatorische maatregelen combineert met een overzicht van veelgemaakte fouten, wat bruikbaar is voor het identificeren van vereisten voor veilige en GDPR-conforme gegevensopslag en -verwerking.</p>
+          <div class="craap-bar">
+            <span>Currency: 5</span>
+            <span>Relevance: 3</span>
+            <span>Authority: 2</span>
+            <span>Accuracy: 3</span>
+            <span>Purpose: 2</span>
+          </div>
+        </div>
+
+        <div class="source-item voldoende">
+          <h3>Beveiliging persoonsgegevens: wat zijn passende maatregelen rekening houdend met de stand van de techniek? <span class="badge badge-voldoende">15/25 Voldoende</span> <span class="badge badge-warning">⚠️ Verificatie warning</span></h3>
+          <div class="meta">
+            <a href="https://www.ictvalley.nl/blog/beveiliging-persoonsgegevens-wat-zijn-passende-maatregelen" target="_blank">https://www.ictvalley.nl/blog/beveiliging-persoonsgegevens-wat-zijn-passende-maatregelen</a><br>
+            
+          </div>
+          <p style="margin-top:0.5rem">Zeer relevant: geeft een praktische uitleg van de AVG-beveiligingsverplichting (art. 32) en koppelt dit aan concrete stappen die een IT-project moet doorlopen bij de verwerking van persoonsgegevens.</p>
+          <div class="craap-bar">
+            <span>Currency: 2</span>
+            <span>Relevance: 5</span>
+            <span>Authority: 2</span>
+            <span>Accuracy: 3</span>
+            <span>Purpose: 3</span>
+          </div>
+        </div>
+
+        <div class="source-item voldoende">
+          <h3>Organisatorische maatregelen AVG – AVG Cloud Register B.V. <span class="badge badge-voldoende">14/25 Voldoende</span> <span class="badge badge-warning">⚠️ Verificatie warning</span></h3>
+          <div class="meta">
+            <a href="https://www.avgcloudregister.nl/organisatorische-maatregelen-avg/" target="_blank">https://www.avgcloudregister.nl/organisatorische-maatregelen-avg/</a><br>
+            
+          </div>
+          <p style="margin-top:0.5rem">Relevant: biedt praktische, niet-technische maatregelen die complementair zijn aan technische oplossingen in een IT-project dat persoonsgegevens opslaat en verwerkt.</p>
+          <div class="craap-bar">
+            <span>Currency: 2</span>
+            <span>Relevance: 4</span>
+            <span>Authority: 2</span>
+            <span>Accuracy: 3</span>
+            <span>Purpose: 3</span>
+          </div>
+        </div>
+
+        <div class="source-item voldoende">
+          <h3>Privacy by Design: GDPR Implementation Strategy <span class="badge badge-voldoende">14/25 Voldoende</span></h3>
+          <div class="meta">
+            <a href="https://complydog.com/blog/privacy-by-design-gdpr-implementation-strategy" target="_blank">https://complydog.com/blog/privacy-by-design-gdpr-implementation-strategy</a><br>
+            Auteur: ComplyDog | 
+          </div>
+          <p style="margin-top:0.5rem">Strategische implementatiegids die Privacy by Design koppelt aan concrete technische en organisatorische maatregelen, nuttig voor de ontwikkeling van GDPR-conforme IT-systemen.</p>
+          <div class="craap-bar">
+            <span>Currency: 2</span>
+            <span>Relevance: 4</span>
+            <span>Authority: 2</span>
+            <span>Accuracy: 3</span>
+            <span>Purpose: 3</span>
+          </div>
+        </div>
+
+        <div class="source-item zwak">
+          <h3>GDPR Compliance and You: What You Need to Know <span class="badge badge-zwak">9/25 Zwak</span></h3>
+          <div class="meta">
+            <a href="https://support.eventfarm.com/hc/en-us/articles/16765446088477-GDPR-compliance-and-you-What-you-need-to-know" target="_blank">https://support.eventfarm.com/hc/en-us/articles/16765446088477-GDPR-compliance-and-you-What-you-need-to-know</a><br>
+            
+          </div>
+          <p style="margin-top:0.5rem">Relevant als praktische implementatiegids voor GDPR-conforme registratieformulieren, toestemmingsbeheer en de juridische reikwijdte van de verordening, toepasbaar in een hogeschoolcontext met Belgische of Europese deelnemers.</p>
+          <div class="craap-bar">
+            <span>Currency: 1</span>
+            <span>Relevance: 3</span>
+            <span>Authority: 1</span>
+            <span>Accuracy: 2</span>
+            <span>Purpose: 2</span>
+          </div>
+        </div>
+
+        <div class="source-item zwak">
+          <h3>Privacyverklaring QR Studio – AVG-conforme QR-codegenerator <span class="badge badge-zwak">9/25 Zwak</span></h3>
+          <div class="meta">
+            <a href="https://www.qrstudio.nl/privacy.html" target="_blank">https://www.qrstudio.nl/privacy.html</a><br>
+            
+          </div>
+          <p style="margin-top:0.5rem">Relevant als praktijkvoorbeeld: toont hoe een QR-codetoepassing technisch ingericht kan worden om AVG-compliant te zijn, wat bruikbaar is als referentiemodel voor een IT-project met QR-codeverwerking.</p>
+          <div class="craap-bar">
+            <span>Currency: 1</span>
+            <span>Relevance: 3</span>
+            <span>Authority: 1</span>
+            <span>Accuracy: 2</span>
+            <span>Purpose: 2</span>
+          </div>
+        </div>
+        </div>
+      </div>
+    
+    <div class="tab" id="tab-summary">
+      <div class="card">
+        <h2>Samenvatting Literatuuronderzoek</h2>
+        <p class="meta">Gegenereerd op: 14/4/2026</p>
+        <p style="margin-top:1rem">Dit rapport bevat de resultaten van een geautomatiseerd literatuuronderzoek voor het Handshake QR Registration System, uitgevoerd over 1 deelvragen.</p>
+      </div>
+      
+        <div class="card">
+          <h3>Deelvraag 3 — GDPR &amp; persoonsgegevens</h3>
+          <div class="synthese">Om persoonsgegevens conform de GDPR te verwerken en op te slaan, moeten organisaties zowel technische als organisatorische maatregelen (TOM) implementeren op basis van een risicoanalyse, zoals voorgeschreven in artikel 32 AVG. Concrete technische maatregelen omvatten encryptie, pseudonimisering, tweefactorauthenticatie, firewalls en toegangscontrole, terwijl organisatorische maatregelen bestaan uit verwerkingsregisters, dataverwerkingsovereenkomsten met derden, regelmatige audits en personeelstraining. Het principe van 'Privacy by Design and by Default' (artikel 25 GDPR) vereist dat gegevensbescherming vanaf de ontwerpfase wordt ingebouwd in systemen en processen, niet achteraf. Daarnaast geldt een strikte dataminimalisatieplicht waarbij enkel noodzakelijke persoonsgegevens worden verzameld, gecombineerd met een gedocumenteerde wettelijke grondslag voor elke verwerking en heldere bewaartermijnen. Bij een datalek rust op de verwerkingsverantwoordelijke een meldplicht binnen 72 uur bij de toezichthoudende autoriteit, waarbij niet-naleving kan leiden tot boetes die oplopen tot miljoenen euro's.</div>
+          <p class="meta">Bronnen: 24 (Sterk: 4, Voldoende: 18, Zwak: 2)</p>
+        </div>
+    </div>
+    
+    <div class="tab" id="tab-verification">
+      <div class="card">
+        <h2>Verificatierapport</h2>
+        <p class="meta">Gegenereerd op: 2026-04-14T16:56:00.000Z</p>
+        <p style="margin-top:0.5rem">Verificatie voltooid. 2 onbereikbare URL(s), 0 gefaalde hallucinatie-check(s), 26 CRAAP-inconsistentie(s), 0 cross-query overlap(s), 5 grounding issue(s). Overall betrouwbaarheidsscore: 0/100.</p>
+      </div>
+      <div class="card">
+        <h2>URL Bereikbaarheid</h2>
+        <table><tr><th>URL</th><th>Status</th><th>Code</th><th>Opmerking</th></tr><tr><td><a href="https://www.ticketfairy.com/blog/navigating-global-data-privacy-in-event-tech-gdpr-ccpa-compliance-strategies-for-2026" target="_blank">https://www.ticketfairy.com/blog/navigating-global-data-priv...</a></td><td>✅</td><td>200</td><td>-</td></tr>
+<tr><td><a href="https://piratex.com/blog/event-data-privacy-gdpr/" target="_blank">https://piratex.com/blog/event-data-privacy-gdpr/...</a></td><td>✅</td><td>200</td><td>-</td></tr>
+<tr><td><a href="https://www.fielddrive.com/blog/gdpr-event-data-collection" target="_blank">https://www.fielddrive.com/blog/gdpr-event-data-collection...</a></td><td>✅</td><td>200</td><td>-</td></tr>
+<tr><td><a href="https://www.termsfeed.com/blog/gdpr-compliance-events-attendee-lists-name-tags/" target="_blank">https://www.termsfeed.com/blog/gdpr-compliance-events-attend...</a></td><td>✅</td><td>403</td><td>toegang vereist — bron bestaat wel</td></tr>
+<tr><td><a href="https://gdprlocal.com/gdpr-compliance-for-events/" target="_blank">https://gdprlocal.com/gdpr-compliance-for-events/...</a></td><td>✅</td><td>200</td><td>-</td></tr>
+<tr><td><a href="https://www.cvent.com/en/blog/events/gdpr-events-guide" target="_blank">https://www.cvent.com/en/blog/events/gdpr-events-guide...</a></td><td>❌</td><td>-</td><td>This operation was aborted</td></tr>
+<tr><td><a href="https://www.sweap.io/en/blog/gdpr-events" target="_blank">https://www.sweap.io/en/blog/gdpr-events...</a></td><td>✅</td><td>200</td><td>-</td></tr>
+<tr><td><a href="https://support.eventfarm.com/hc/en-us/articles/16765446088477-GDPR-compliance-and-you-What-you-need-to-know" target="_blank">https://support.eventfarm.com/hc/en-us/articles/167654460884...</a></td><td>✅</td><td>403</td><td>toegang vereist — bron bestaat wel</td></tr>
+<tr><td><a href="https://www.ictvalley.nl/blog/beveiliging-persoonsgegevens-wat-zijn-passende-maatregelen" target="_blank">https://www.ictvalley.nl/blog/beveiliging-persoonsgegevens-w...</a></td><td>✅</td><td>200</td><td>-</td></tr>
+<tr><td><a href="https://www.hekkelman.nl/kennis/avg-ap-deel-3-beveiliging-persoonsgegevens-topprioriteit/" target="_blank">https://www.hekkelman.nl/kennis/avg-ap-deel-3-beveiliging-pe...</a></td><td>✅</td><td>200</td><td>-</td></tr>
+<tr><td><a href="https://www.avgcloudregister.nl/organisatorische-maatregelen-avg/" target="_blank">https://www.avgcloudregister.nl/organisatorische-maatregelen...</a></td><td>✅</td><td>200</td><td>-</td></tr>
+<tr><td><a href="https://privacyzeker.nl/avg-privacy-kennisbank/beveiliging-van-persoonsgegevens/" target="_blank">https://privacyzeker.nl/avg-privacy-kennisbank/beveiliging-v...</a></td><td>✅</td><td>200</td><td>-</td></tr>
+<tr><td><a href="https://onderzoektips.ugent.be/nl/tips/00001873/" target="_blank">https://onderzoektips.ugent.be/nl/tips/00001873/...</a></td><td>✅</td><td>200</td><td>-</td></tr>
+<tr><td><a href="https://lawandmore.nl/nieuws/privacybeleid-op-uw-website-wat-is-verplicht-volgens-de-avg/" target="_blank">https://lawandmore.nl/nieuws/privacybeleid-op-uw-website-wat...</a></td><td>✅</td><td>200</td><td>-</td></tr>
+<tr><td><a href="https://www.qrstudio.nl/privacy.html" target="_blank">https://www.qrstudio.nl/privacy.html...</a></td><td>✅</td><td>200</td><td>-</td></tr>
+<tr><td><a href="https://zoek.officielebekendmakingen.nl/ah-tk-20192020-629.html" target="_blank">https://zoek.officielebekendmakingen.nl/ah-tk-20192020-629.h...</a></td><td>❌</td><td>-</td><td>fetch failed</td></tr>
+<tr><td><a href="https://gdpr-info.eu/issues/privacy-by-design/" target="_blank">https://gdpr-info.eu/issues/privacy-by-design/...</a></td><td>✅</td><td>200</td><td>-</td></tr>
+<tr><td><a href="https://www.edpb.europa.eu/sites/default/files/files/file1/edpb_guidelines_201904_dataprotection_by_design_and_by_default_v2.0_en.pdf" target="_blank">https://www.edpb.europa.eu/sites/default/files/files/file1/e...</a></td><td>✅</td><td>200</td><td>-</td></tr>
+<tr><td><a href="https://legalitgroup.com/en/technical-measures-for-gdpr-compliance-what-exactly-needs-to-be-done/" target="_blank">https://legalitgroup.com/en/technical-measures-for-gdpr-comp...</a></td><td>✅</td><td>200</td><td>-</td></tr>
+<tr><td><a href="https://www.dqmgrc.com/blog/gdpr-a-guide-to-its-technical-and-organisational-measures" target="_blank">https://www.dqmgrc.com/blog/gdpr-a-guide-to-its-technical-an...</a></td><td>✅</td><td>200</td><td>-</td></tr>
+<tr><td><a href="https://www.knowyourcompliance.com/gdpr-technical-organisational-measures/" target="_blank">https://www.knowyourcompliance.com/gdpr-technical-organisati...</a></td><td>✅</td><td>200</td><td>-</td></tr>
+<tr><td><a href="https://www.planitprima.com/en/blog/technical-and-organizational-measures-2/" target="_blank">https://www.planitprima.com/en/blog/technical-and-organizati...</a></td><td>✅</td><td>200</td><td>-</td></tr>
+<tr><td><a href="https://secureprivacy.ai/blog/privacy-by-design-gdpr-2025" target="_blank">https://secureprivacy.ai/blog/privacy-by-design-gdpr-2025...</a></td><td>✅</td><td>200</td><td>-</td></tr>
+<tr><td><a href="https://complydog.com/blog/privacy-by-design-gdpr-implementation-strategy" target="_blank">https://complydog.com/blog/privacy-by-design-gdpr-implementa...</a></td><td>✅</td><td>200</td><td>-</td></tr></table>
+      </div>
+      <div class="card">
+        <h2>Hallucination Checks</h2>
+        <table><tr><th>Bron</th><th>Verdict</th><th>Vertrouwen</th><th>Opmerking</th></tr><tr><td>Navigating Global Data Privacy in Event Tech: GDPR, CCPA &amp; Compliance Strategies for 2026</td><td><span class="badge badge-warning">warning</span></td><td>80%</td><td>Het artikel bestaat, maar op een afwijkende URL. De gevonden pagina is gepubliceerd op 'branded.ticketfairy.com/blog/...' (niet 'www.ticketfairy.com/blog/...' zoals opgegeven). De titel en inhoud kloppen grotendeels: data-minimalisatie als fundamenteel GDPR-principe, encryptie en sterke toegangscontroles (wachtwoorden, 2FA) als verwachte standaard, en transparantie richting deelnemers als middel om vertrouwen én compliance te combineren – dit alles wordt expliciet besproken in het artikel (gepubliceerd maart 2026). De auteur is inderdaad onbekend/niet vermeld. Het jaar 2026 klopt. Het enige afwijkende punt is het subdomein in de URL ('branded.' vs. 'www.'), wat bij nader onderzoek ook een redirect of spiegelpagina kan zijn.</td></tr>
+<tr><td>GDPR-Compliant Event Data: Attendee Insights That Work 2025</td><td><span class="badge badge-warning">warning</span></td><td>72%</td><td>De URL bestaat en de titel 'GDPR-Compliant Event Data: Attendee Insights That Work 2025' op piratex.com klopt. De beweerde inhoud is grotendeels correct: de bron behandelt wettelijke grondslagen, dataminimalisatie, veelgemaakte fouten (ontbrekende verwerkingsregisters, toestemmingsbeheer, vendorbeheer) en noemt €1,2 miljard aan GDPR-boetes in 2023. Echter: (1) de auteur wordt in de bewering als 'onbekend' opgegeven — de pagina vermeldt geen expliciete auteursnaam, wat klopt; (2) het jaar wordt als '2025' opgegeven, maar de publicatiedatum in de zoekresultaten is 'September 3, 2025', wat technisch in de toekomst lag t.o.v. het moment van verificatie en mogelijk een geplande/geantedateerde publicatie betreft; (3) het 'verwerkingsregister' als specifieke fout wordt niet letterlijk zo genoemd — de bron spreekt van 'Missing Data Processing Records'. De inhoudelijke kern klopt, maar de precieze formulering van de beweerde fouten wijkt licht af van de werkelijke tekst.</td></tr>
+<tr><td>GDPR Practices in Attendee Data Collection for Events</td><td><span class="badge badge-warning">warning</span></td><td>72%</td><td>De URL https://www.fielddrive.com/blog/gdpr-event-data-collection bestaat en de titel 'GDPR Practices in Attendee Data Collection for Events' klopt. De publicatiedatum is 20 maart 2024, wat overeenkomt met het opgegeven jaar. Het artikel behandelt inderdaad GDPR-principes zoals dataminimalisatie, toegangscontrole en het risico op datalekken. Er wordt ook een reëel boetevoorbeeld genoemd (Taxa 4x35, ca. DKK 1,2 miljoen). Echter: de beweerde inhoud over 'schriftelijke dataverwerkingsovereenkomsten met derden' en 'regelmatige audits' als expliciet uitgewerkte concrete maatregelen in dít artikel is niet met zekerheid bevestigd via de beschikbare snippets — deze elementen komen wel voor op andere fielddrive-pagina's maar zijn niet aantoonbaar centraal in dit specifieke artikel. De auteur staat als 'onbekend' opgegeven, wat niet weerlegbaar is. De kern van de beweerde inhoud klopt grotendeels, maar de precieze detailbeschrijving (met name de nadruk op schriftelijke overeenkomsten en audits als uitgewerkte maatregelen in dít artikel) kan niet volledig worden geverifieerd, waardoor een 'warning' gepast is.</td></tr>
+<tr><td>GDPR Compliance For Events, Including Attendee Lists and Name Tags</td><td><span class="badge badge-warning">warning</span></td><td>72%</td><td>De URL bestaat en verwijst naar een TermsFeed-artikel met de exacte opgegeven titel ('GDPR Compliance For Events, Including Attendee Lists and Name Tags'), gepubliceerd op 12 februari 2026. De kerninhoud klopt grotendeels: het artikel bespreekt GDPR-verwerkingsbeginselen (rechtmatigheid/transparantie, doelbinding, dataminimalisatie), de vereiste wettelijke grondslag, en het belang van een privacybeleid. Ook de specifieke claim over barcodes/QR-codes op naamkaartjes als persoonsgegevens is aantoonbaar aanwezig in de tekst. Het jaar 2026 klopt. De auteur wordt echter niet geïdentificeerd in de zoekresultaten (vermeld als 'onbekend', wat klopt). Er is één nuanceverschil: de beweerde inhoud stelt dat 'een compliant privacybeleid verplicht is', terwijl het artikel dit aanbeveelt maar niet als absolute verplichting formuleert. Dit is een kleine inhoudelijke afwijking, vandaar een 'warning' in plaats van 'ok'.</td></tr>
+<tr><td>GDPR Compliance for Events</td><td><span class="badge badge-warning">warning</span></td><td>72%</td><td>De URL https://gdprlocal.com/gdpr-compliance-for-events/ bestaat en de inhoud komt grotendeels overeen met de beweerde beschrijving: gegevensbescherming integreren in elke fase van een evenement (van registratie tot follow-up), dataminimalisatie, doelbinding, beveiliging (wachtwoord, encryptie, audits), en de 72-uur meldplicht bij datalekken zijn allemaal aanwezig. Echter, de metadata van de pagina toont als datum 'July 3, 2025', terwijl de bron als jaar '2025' wordt opgegeven — dit klopt dus formeel, maar het artikel is gepubliceerd ná de verificatiedatum van april 2025. De auteur wordt inderdaad niet expliciet vermeld ('onbekend' klopt). Geen 'fail', maar een 'warning' vanwege de publicatiedatum (juli 2025) die later valt dan implied door de bronvermelding met enkel '2025', wat mogelijk een anachronisme suggereert in de context waarin de bron geciteerd wordt.</td></tr>
+<tr><td>GDPR for Events: A Practical Guide for 2025</td><td><span class="badge badge-warning">warning</span></td><td>72%</td><td>De URL bestaat en verwijst naar een echte Cvent-blogpost met de titel 'GDPR for Events: A Practical Guide for 2025'. De metadata toont een publicatiedatum van 12 februari 2026, wat overeenkomt met het opgegeven jaar 2026. De beweerde inhoud is grotendeels correct: het artikel bespreekt compliance-risico's zoals cookietoestemming en CRM-integraties, adviseert platforms te gebruiken die data versleutelen, en behandelt bewaartermijnen met aanbeveling tot verwijdering of anonimisering. Het specifieke punt over 'ongeautoriseerde CRM-integraties' als compliance-risico is aanwezig in de bron. Echter, er is een discrepantie: de auteur is niet 'onbekend' — de bron vermeldt een auteur genaamd Mike, een voormalig redacteur bij Haymarket Media Group. Bovendien spreekt de beweerde inhoud over 'externe verwerkers die niet aan GDPR voldoen' als specifiek risico; dit thema is aanwezig maar niet exact zo geformuleerd in de gevonden fragmenten. De kerninhoud klopt, maar de auteursinformatie wijkt af van 'onbekend'.</td></tr>
+<tr><td>5 Years GDPR: Recent Changes in the Event Industry</td><td><span class="badge badge-warning">warning</span></td><td>72%</td><td>De URL https://www.sweap.io/en/blog/gdpr-events bestaat en de titel '5 Years GDPR: Recent Changes in the Event Industry' klopt. Het artikel is gedateerd op 28 februari 2024, wat overeenkomt met het opgegeven jaar. De beweerde inhoud is gedeeltelijk correct: consent management, vendorbeheer met contractuele databeschermingsclausules, en beveiligingsmaatregelen (inclusief encryptie) komen daadwerkelijk aan bod. Echter, de specifieke nadruk op 'veilige datatransmissieprotocollen als verplichting bij virtuele/hybride evenementen' lijkt sterker aanwezig in een ander Sweap-artikel (sweap.io/en/blog/lead-generation-online-events) dan in het vermelde artikel zelf. Het hoofdartikel op de opgegeven URL behandelt deze onderwerpen slechts beknopt en legt meer nadruk op boetes, data minimization en internationale datatransfers. De beschreven inhoud is dus deels correct maar enigszins overdreven/verschoven ten opzichte van wat het artikel daadwerkelijk centraal stelt. Geen auteursnaam is zichtbaar in de zoekresultaten, wat overeenkomt met 'onbekend'.</td></tr>
+<tr><td>GDPR Compliance and You: What You Need to Know</td><td><span class="badge badge-ok">ok</span></td><td>92%</td><td>De URL bestaat en verwijst naar een legitiem support-artikel van Event Farm met de titel 'GDPR compliance and you: What you need to know'. De beweerde inhoud klopt grotendeels: (1) dataminimalisatie wordt uitgelegd als het beperken van registratievragen tot wat noodzakelijk is voor deelname aan het evenement; (2) organisaties zijn verplicht expliciete, actieve toestemming te verkrijgen bij het verzamelen van contactgegevens en moeten duidelijk communiceren hoe die data gebruikt wordt; (3) de bron stelt dat elke organisatie met EU-burgers als contacten GDPR-compliant moet zijn, ongeacht vestigingsplaats. Geen auteur of jaar wordt vermeld op de pagina, wat overeenkomt met 'onbekend' in de opgave. Kleine nuance: de bron is een product-/support-artikel van Event Farm, geen academische bron.</td></tr>
+<tr><td>Beveiliging persoonsgegevens: wat zijn passende maatregelen rekening houdend met de stand van de techniek?</td><td><span class="badge badge-warning">warning</span></td><td>82%</td><td>De URL bestaat en het artikel behandelt inderdaad artikel 32 AVG, passende technische en organisatorische maatregelen, pseudonimisering, vertrouwelijkheid, integriteit en de risicoanalyse als basis voor beveiligingsmaatregelen. De vermelding van NEN 7510 is ook terug te vinden in het artikel (risicoanalyse moet voldoen aan NEN 7510). De inhoud klopt grotendeels. Echter: de auteur staat als 'onbekend' en het jaar als 'onbekend', wat correct is in de zin dat deze metadata niet expliciet in de zoekresultaten terug te vinden zijn — dit zijn dus geen verificeerbare gegevens. De beweerde inhoud is inhoudelijk accuraat, maar NEN 7510 is slechts zijdelings genoemd (als norm voor de risicoanalyse), niet als centraal thema van het artikel. Tevens is het artikel afkomstig van ictvalley.nl, een blog van wat lijkt op een ICT-rechtadvocatenkantoor, en heeft geen formele academische status. Lichte afwijking rechtvaardigt een 'warning' in plaats van een volledig 'ok'.</td></tr>
+<tr><td>AVG &amp; AP: beveiliging persoonsgegevens topprioriteit?</td><td><span class="badge badge-warning">warning</span></td><td>72%</td><td>De URL bestaat en de pagina behandelt inderdaad beveiligingsmaatregelen onder de AVG, de Richtsnoeren Beveiliging Persoonsgegevens van de AP, meerfactorauthenticatie, logging en een checklist voor beveiligingsbeleid. De metadata van de pagina toont 'December 23, 2025' als datum, wat overeenkomt met het opgegeven jaar 2025. De inhoud stemt grotendeels overeen met de beschreven beweerde inhoud. Echter: pseudonimisering en versleuteling worden in de zoekresultaten van díe specifieke pagina niet expliciet vermeld (versleuteling komt wel voor op een andere Hekkelman-pagina). Bovendien is de auteur niet 'onbekend' in de strikte zin — de artikelen in deze reeks zijn op basis van andere pagina's in de serie waarschijnlijk geschreven door Monique Hennekens (een privacy-specialist bij Hekkelman), al wordt dit niet in de zoekresultaten van de specifieke URL bevestigd. Het jaar 2025 lijkt te kloppen op basis van de paginametadata. Het verdict is 'warning' omdat de inhoudsbeschrijving (pseudonimisering/versleuteling expliciet als AVG-vereisten) niet volledig bevestigd kan worden vanuit de beschikbare snippets, en de auteursinformatie onzeker blijft.</td></tr>
+<tr><td>Organisatorische maatregelen AVG – AVG Cloud Register B.V.</td><td><span class="badge badge-warning">warning</span></td><td>75%</td><td>De URL bestaat en de pagina op avgcloudregister.nl behandelt inderdaad organisatorische maatregelen voor AVG-conformiteit, inclusief sterke wachtwoorden, toegangsbeheer en Privacy by Design/Default. Two-factor authenticatie en clean desk policy worden echter niet op deze specifieke pagina behandeld — two-factor authenticatie staat op een aparte pagina (/diensten/beveiliging/) en een expliciete vermelding van 'clean desk policy' of 'dataminimalisatie' is niet aangetroffen in de zoekresultaten. De beweerde inhoud is dus deels correct maar deels onnauwkeurig of afkomstig van andere subpagina's. Auteur en jaar zijn inderdaad onbekend, wat klopt.</td></tr>
+<tr><td>Beveiliging van persoonsgegevens – Privacy Zeker</td><td><span class="badge badge-ok">ok</span></td><td>92%</td><td>De URL https://privacyzeker.nl/avg-privacy-kennisbank/beveiliging-van-persoonsgegevens/ bestaat en is geverifieerd via zoekresultaten. De pagina is gedateerd op 1 mei 2020, wat overeenkomt met het opgegeven jaar. De beweerde inhoud klopt inhoudelijk: de bron bespreekt de AVG-vereiste voor 'passende technische en organisatorische maatregelen', de afhankelijkheid van aard, omvang en risico's (via de Autoriteit Persoonsgegevens), én concrete maatregelen zoals antivirussoftware, firewall, encryptie en tweefactorauthenticatie worden expliciet genoemd. De auteur staat niet vermeld op de pagina, wat consistent is met 'onbekend'. Lichte onzekerheid (8%) omdat de exacte formulering over 'omvang' in de bron iets afwijkt (de AP kijkt naar 'aard, omgang, context en doel'), maar dit is een minimaal verschil dat de strekking niet aantast.</td></tr>
+<tr><td>AVG: hoe beveilig ik mijn data op een correcte manier? – Onderzoektips UGent</td><td><span class="badge badge-ok">ok</span></td><td>97%</td><td>De URL https://onderzoektips.ugent.be/nl/tips/00001873/ bestaat en verwijst naar de pagina 'AVG: hoe beveilig ik mijn data op een correcte manier?' van de UGent Onderzoektips-website. De beweerde inhoud klopt: de pagina beschrijft anonimisering, pseudonimisering en encryptie als door de AVG aanbevolen databeschermingsmaatregelen, vermeldt expliciet dat het sleutelbestand apart en bij voorkeur geëncrypteerd moet worden opgeslagen, en stelt dat de toegang tot ruwe persoonsgegevens sterk beperkt moet worden. Er is geen auteur of jaar vermeld op de pagina, wat overeenkomt met de opgegeven metadata 'onbekend'.</td></tr>
+<tr><td>Privacybeleid op uw website: wat is verplicht volgens de AVG – Law &amp; More</td><td><span class="badge badge-warning">warning</span></td><td>72%</td><td>De URL bestaat en verwijst naar een legitiem artikel van Law &amp; More over AVG-verplichtingen voor privacybeleid op websites. De kern van de beweerde inhoud klopt gedeeltelijk: het artikel behandelt transparantie, informatieverstrekking en beveiligingsmaatregelen. De 72-uurs meldplicht bij datalekken is een correct AVG-feit dat Law &amp; More op andere pagina's bespreekt, maar is niet aantoonbaar aanwezig in dit specifieke artikel. Het meest opvallende aandachtspunt is het gebruik van 'QR-codes als middel om gebruikers te verwijzen naar privacyverklaringen': dit specifieke element is niet aangetroffen in de zoekresultaten voor dit artikel, en lijkt een toevoeging die niet in de gevonden inhoud voorkomt. De metadata suggereert een publicatiedatum in de toekomst (oktober 2025), wat ook afwijkt van het opgegeven jaar 2025 (onduidelijk of het om begin of later in 2025 gaat). Auteur is inderdaad onbekend/niet vermeld, wat klopt. Conclusie: bron bestaat, deel van de inhoud klopt, maar het specifieke QR-code-element en de vermelding van de 72-uurs meldplicht in díít artikel zijn niet geverifieerd.</td></tr>
+<tr><td>Privacyverklaring QR Studio – AVG-conforme QR-codegenerator</td><td><span class="badge badge-ok">ok</span></td><td>92%</td><td>De URL https://www.qrstudio.nl/privacy.html bestaat en is bereikbaar. De inhoud stemt grotendeels overeen met de beweerde inhoud: de pagina beschrijft HTTPS/SSL-encryptie, lokale browserverwerking zonder serverinteractie, en een Content Security Policy tegen cross-site scripting. Tevens wordt het 'privacy by design'-principe (in de bron aangeduid als 'Privacy by Design') en het ontbreken van opslag van persoonsgegevens expliciet vermeld. Het enige kleine verschil is dat de bron spreekt van 'Privacy by Design' in plaats van 'privacy-first', maar dit betreft een semantisch equivalent begrip. Auteur en jaar zijn inderdaad onbekend/niet vermeld, wat klopt met de opgave.</td></tr>
+<tr><td>Kamervragen 2019–2020 nr. 629: QR-code op paspoorten en AVG – Officiële bekendmakingen</td><td><span class="badge badge-warning">warning</span></td><td>72%</td><td>De bron bestaat daadwerkelijk op de opgegeven URL (https://zoek.officielebekendmakingen.nl/ah-tk-20192020-629.html) en is gedateerd november 2019. Het document behandelt inderdaad QR-codes op paspoorten/identiteitskaarten in relatie tot de AVG, identiteitsdiefstal en het uitlezen van persoonsgegevens. Ook wordt bevestigd dat apps én scanapparatuur die persoonsgegevens verwerken aan de AVG moeten voldoen. De kern van de beweerde inhoud klopt dus. Echter zijn er twee afwijkingen: (1) de exacte titel in het document is 'Kamervragen (Aanhangsel) 2019-2020, nr. 629', niet 'Kamervragen 2019–2020 nr. 629: QR-code op paspoorten en AVG – Officiële bekendmakingen' zoals opgegeven; (2) de toon van de beweerde inhoud wijkt gedeeltelijk af — het document stelt juist dat de minister het risico op identiteitsdiefstal door de QR-code niet als vergroot beschouwt en certificering van scanapparatuur als onevenredig afwijst, terwijl de beschreven inhoud suggereert dat het document risico's bevestigt zonder die nuancering. De bron bevestigt AVG-toepasselijkheid, maar relativeert tegelijk de risico's van de QR-code.</td></tr>
+<tr><td>Privacy by Design - General Data Protection Regulation (GDPR)</td><td><span class="badge badge-warning">warning</span></td><td>82%</td><td>De URL https://gdpr-info.eu/issues/privacy-by-design/ bestaat en heeft de titel 'Privacy by Design - General Data Protection Regulation (GDPR)'. De pagina bespreekt inderdaad TOM (technische en organisatorische maatregelen) bij de planning van verwerkingssystemen, en noemt pseudonimisering, encryptie en gebruikersauthenticatie als concrete beschermingsmaatregelen. De pagina verwijst ook naar GDPR-artikelen en toezichthoudende autoriteiten (zoals de European Data Protection Supervisor). De inhoudsbeschrijving klopt dus grotendeels. Echter: de metadata van de pagina toont 'July 25, 2024' als datum, maar dit lijkt een publicatie- of updatedatum te zijn die niet expliciet als jaarbron op de pagina staat; het jaar '2024' is dus plausibel maar niet zeker het oorspronkelijke publicatiejaar. De auteur is inderdaad onbekend/niet vermeld, wat klopt. De kleine afwijking zit erin dat de beweerde inhoud stelt dat de bron 'rechtstreeks verwijst naar GDPR-artikelen en richtlijnen van toezichthoudende autoriteiten', wat gedeeltelijk klopt (verwijzingen naar EDPS en EU-publicaties zijn aanwezig), maar de pagina zelf bevat geen directe inline artikelverwijzingen in de zichtbare tekst. Al met al is de bron reëel en de inhoudsbeschrijving grotendeels accuraat, maar met kleine nuanceverschillen rond het jaar en de mate van directe GDPR-artikelverwijzingen.</td></tr>
+<tr><td>Guidelines 4/2019 on Article 25 Data Protection by Design and by Default (EDPB)</td><td><span class="badge badge-warning">warning</span></td><td>85%</td><td>De bron bestaat en de URL is geldig: het document is aantoonbaar gepubliceerd door de EDPB en behandelt inderdaad de verplichting tot DPbDD onder artikel 25 GDPR, inclusief technische en organisatorische maatregelen en toepasselijkheid op alle verwerkingsverantwoordelijken ongeacht omvang. De inhoudsbeschrijving is grotendeels correct. Er is echter een belangrijke afwijking in het jaar: de richtlijnen werden initieel gepubliceerd als draft in november 2019, maar de definitieve versie (v2.0) werd pas vastgesteld op 20 oktober 2020. Het opgegeven jaar '2019' verwijst naar het guideline-nummer (4/2019), niet naar de adoptiedatum van de finale versie. Daarnaast beschrijft de beweerde inhoud een 'risicogebaseerde aanpak' als centraal element, terwijl het document primair een effectieve implementatie van gegevensbeschermingsbeginselen benadrukt; risico-analyse is een onderdeel maar niet het hoofdthema. De auteur (EDPB) en URL zijn correct.</td></tr>
+<tr><td>Technical Measures for GDPR Compliance: What Exactly Needs to Be Done?</td><td><span class="badge badge-warning">warning</span></td><td>72%</td><td>De URL bestaat en verwijst naar een artikel van Legal IT Group over technische GDPR-maatregelen, gepubliceerd op 16 december (jaar niet expliciet bevestigd als 2025, maar de metadata van de sitepagina toont november 2025 als crawldatum). De kern van de beweerde inhoud klopt gedeeltelijk: het artikel bespreekt inderdaad 'privacy by design', 'privacy by default', risicobeoordeling en Artikel 32. Echter, de expliciete vermelding van Artikel 25 als basis voor 'privacy by design' en 'data minimisatie' kon niet direct worden bevestigd in de gevonden fragmenten. Bovendien worden penetratietesten, multi-factor authenticatie en incidentresponsplannen niet aantoonbaar vermeld in de beschikbare zoekresultaten van dit specifieke artikel. De auteur 'Legal IT Group' klopt wel. Het jaar 2025 is plausibel maar niet met zekerheid bevestigd vanuit de bronpagina zelf. De inhoud wijkt deels af van wat beschreven wordt: sommige specifieke claims (Art. 25, MFA, pentests, incidentresponsplannen) konden niet worden geverifieerd.</td></tr>
+<tr><td>GDPR: A Guide to its Technical and Organisational Measures</td><td><span class="badge badge-warning">warning</span></td><td>72%</td><td>De bron bestaat en de URL is correct (dqmgrc.com/blog/gdpr-a-guide-to-its-technical-and-organisational-measures). De beweerde inhoud klopt inhoudelijk grotendeels: de GDPR bevat bijna 100 vermeldingen van 'appropriate technical and organisational measures', er wordt geen eenduidige definitie gegeven, en technische (firewalls, penetratietesten) en organisatorische maatregelen (beleid, risicobeoordelingen, personeelstraining) worden concreet uitgewerkt. Ook de nadruk op risicobeoordeling per organisatie klopt. Het probleem zit in het jaar: de metadata van het artikel toont 'June 2, 2025' als publicatiedatum, wat in de toekomst ligt ten opzichte van de verificatiedatum (april 2026 is na juni 2025, dus technisch bestaat de pagina al). Er is echter geen expliciete vermelding van het publicatiejaar '2025' in de bron zelf die we kunnen bevestigen als oorspronkelijk jaar. De auteur 'DQM GRC' is correct. Omdat de metadata '2 juni 2025' aangeeft en de geclaimde inhoud inhoudelijk overeenkomt, maar het jaar '2025' mogelijk afwijkt van de oorspronkelijke publicatiedatum (de pagina kan eerder bestaan hebben zonder datumvermelding), wordt een 'warning' gegeven.</td></tr>
+<tr><td>What Are GDPR Technical and Organisational Measures?</td><td><span class="badge badge-warning">warning</span></td><td>72%</td><td>De URL bestaat en verwijst naar een pagina van Know Your Compliance met de titel 'What Are GDPR Technical and Organisational Measures?'. De metadata van het zoekresultaat toont een datum van 14 januari 2026, wat overeenkomt met het opgegeven jaar 2026. De inhoud van de pagina bespreekt inderdaad technische en organisatorische maatregelen, due diligence bij derde partijen, en diverse beveiligingsmaatregelen. Echter, de specifieke beweerde inhoud — zoals de definitie als 'alle functies, processen, controles en procedures', de expliciete vermelding van kwetsbaarheidsscans en firewalls als voorbeelden, én het specifieke advies om te starten met een risicobeoordeling van alle verwerkingsactiviteiten — kon niet volledig worden geverifieerd uit de beschikbare fragmenten. De pagina behandelt overlappende thema's, maar de exacte formuleringen en het specifieke advies over risicobeoordelingen zijn niet bevestigd. De bron bestaat dus wel, maar de precieze inhoud kan niet volledig worden geverifieerd op basis van de beschikbare zoekresultaten.</td></tr>
+<tr><td>Technical and Organizational Measures GDPR</td><td><span class="badge badge-ok">ok</span></td><td>95%</td><td>De URL https://www.planitprima.com/en/blog/technical-and-organizational-measures-2/ bestaat en is gevonden via websearch. De pagina is gepubliceerd op 4 juni 2025, gepubliceerd door PlanitPrima. De beweerde inhoud klopt: de bron bespreekt TOM's op grond van Art. 32 GDPR met een beschermingsniveau evenredig aan het verwerkingsrisico, noemt concrete technische maatregelen zoals toegangscontrole, two-factor authenticatie, firewalls en software-updates, en organisatorische maatregelen zoals trainingen en autorisatieconcepten. Ook wordt benadrukt dat TOM's voortdurend moeten worden aangepast. Het enige kleine voorbehoud: als auteur wordt 'PlanitPrima' (de organisatie/website) vermeld, geen specifieke individuele auteur — dit is echter gebruikelijk voor bedrijfsblogs en vormt geen afwijking. Het jaar 2025 klopt.</td></tr>
+<tr><td>Privacy by Design &amp; Default (GDPR): Implementation Guide</td><td><span class="badge badge-ok">ok</span></td><td>97%</td><td>De bron bestaat en is toegankelijk op het opgegeven URL (https://secureprivacy.ai/blog/privacy-by-design-gdpr-2025), gepubliceerd door Secure Privacy. De titel 'Privacy by Design &amp; Default (GDPR): Implementation Guide' klopt exact. De beweerde inhoud is grotendeels correct: (1) de gids bespreekt documentatievereisten waaronder ROPA (Article 30) en DPIA (Article 35); (2) de boete van €950.000 voor Sambla Group in 2025 wegens schending van artikel 25 wordt expliciet vermeld en is bevestigd via een onafhankelijke bron (2b-advice.com); (3) de stelling dat controllers effectieve implementatie moeten aantonen en niet enkel claimen staat letterlijk in de bron. Klein voorbehoud: het publicatiejaar in de metadata staat als 'November 4, 2025', dus technisch gezien is het een 2025-publicatie, wat overeenkomt met het opgegeven jaar. Alle kernbeweringen zijn geverifieerd.</td></tr>
+<tr><td>Privacy by Design: GDPR Implementation Strategy</td><td><span class="badge badge-ok">ok</span></td><td>92%</td><td>De URL bestaat en verwijst naar een blogpost van ComplyDog met de exacte titel 'Privacy by Design: GDPR Implementation Strategy'. De beweerde inhoud klopt grotendeels: de bron beschrijft hoe Privacy by Design is voortgekomen uit het werk van Dr. Ann Cavoukian en is geëvolueerd van optionele best practice naar wettelijke verplichting onder GDPR artikel 25. De claim dat privacy achteraf inbouwen '10 tot 15 keer duurder' is dan vanaf het begin integreren is letterlijk terug te vinden ('Building privacy protection after product development costs 10-15 times more than designing it from the beginning'). Principes zoals dataminimalisatie, doelbinding en opslagbeperking worden ook besproken. Geen individuele auteursnaam wordt vermeld – 'ComplyDog' als organisatie is de uitgever, wat gangbaar is voor bedrijfsblogs. Geen publicatiejaar kon worden vastgesteld, wat overeenkomt met 'onbekend'. Kleine kanttekening: de bron vertaalt deze principes naar technische controlemechanismen in bredere zin, maar noemt opslagbeperking ('storage limitation') niet expliciet als afzonderlijk kopje in de gevonden fragmenten. Dit is echter een miniem verschil dat het oordeel niet wezenlijk beïnvloedt.</td></tr></table>
+      </div>
+      <div class="card"><h2>CRAAP Consistentie</h2>
+        <p>• <strong>GDPR Compliance and You: What You Need to Know</strong> vs <strong>AVG &amp; AP: beveiliging persoonsgegevens topprioriteit?</strong>: verschil 12 punten — Beide bronnen hebben vergelijkbaar domeintype (other) maar scoren 12 punten anders</p>
+<p>• <strong>GDPR Compliance and You: What You Need to Know</strong> vs <strong>Beveiliging van persoonsgegevens – Privacy Zeker</strong>: verschil 9 punten — Beide bronnen hebben vergelijkbaar domeintype (other) maar scoren 9 punten anders</p>
+<p>• <strong>GDPR Compliance and You: What You Need to Know</strong> vs <strong>AVG: hoe beveilig ik mijn data op een correcte manier? – Onderzoektips UGent</strong>: verschil 12 punten — Beide bronnen hebben vergelijkbaar domeintype (other) maar scoren 12 punten anders</p>
+<p>• <strong>GDPR Compliance and You: What You Need to Know</strong> vs <strong>Privacybeleid op uw website: wat is verplicht volgens de AVG – Law &amp; More</strong>: verschil 9 punten — Beide bronnen hebben vergelijkbaar domeintype (other) maar scoren 9 punten anders</p>
+<p>• <strong>GDPR Compliance and You: What You Need to Know</strong> vs <strong>Kamervragen 2019–2020 nr. 629: QR-code op paspoorten en AVG – Officiële bekendmakingen</strong>: verschil 9 punten — Beide bronnen hebben vergelijkbaar domeintype (other) maar scoren 9 punten anders</p>
+<p>• <strong>GDPR Compliance and You: What You Need to Know</strong> vs <strong>Privacy by Design - General Data Protection Regulation (GDPR)</strong>: verschil 13 punten — Beide bronnen hebben vergelijkbaar domeintype (other) maar scoren 13 punten anders</p>
+<p>• <strong>GDPR Compliance and You: What You Need to Know</strong> vs <strong>Guidelines 4/2019 on Article 25 Data Protection by Design and by Default (EDPB)</strong>: verschil 14 punten — Beide bronnen hebben vergelijkbaar domeintype (other) maar scoren 14 punten anders</p>
+<p>• <strong>GDPR Compliance and You: What You Need to Know</strong> vs <strong>Technical Measures for GDPR Compliance: What Exactly Needs to Be Done?</strong>: verschil 10 punten — Beide bronnen hebben vergelijkbaar domeintype (other) maar scoren 10 punten anders</p>
+<p>• <strong>GDPR Compliance and You: What You Need to Know</strong> vs <strong>GDPR: A Guide to its Technical and Organisational Measures</strong>: verschil 10 punten — Beide bronnen hebben vergelijkbaar domeintype (other) maar scoren 10 punten anders</p>
+<p>• <strong>GDPR Compliance and You: What You Need to Know</strong> vs <strong>What Are GDPR Technical and Organisational Measures?</strong>: verschil 10 punten — Beide bronnen hebben vergelijkbaar domeintype (other) maar scoren 10 punten anders</p>
+<p>• <strong>GDPR Compliance and You: What You Need to Know</strong> vs <strong>Technical and Organizational Measures GDPR</strong>: verschil 9 punten — Beide bronnen hebben vergelijkbaar domeintype (other) maar scoren 9 punten anders</p>
+<p>• <strong>GDPR Compliance and You: What You Need to Know</strong> vs <strong>Privacy by Design &amp; Default (GDPR): Implementation Guide</strong>: verschil 10 punten — Beide bronnen hebben vergelijkbaar domeintype (other) maar scoren 10 punten anders</p>
+<p>• <strong>AVG &amp; AP: beveiliging persoonsgegevens topprioriteit?</strong> vs <strong>Privacyverklaring QR Studio – AVG-conforme QR-codegenerator</strong>: verschil 12 punten — Beide bronnen hebben vergelijkbaar domeintype (other) maar scoren 12 punten anders</p>
+<p>• <strong>Organisatorische maatregelen AVG – AVG Cloud Register B.V.</strong> vs <strong>Guidelines 4/2019 on Article 25 Data Protection by Design and by Default (EDPB)</strong>: verschil 9 punten — Beide bronnen hebben vergelijkbaar domeintype (other) maar scoren 9 punten anders</p>
+<p>• <strong>Beveiliging van persoonsgegevens – Privacy Zeker</strong> vs <strong>Privacyverklaring QR Studio – AVG-conforme QR-codegenerator</strong>: verschil 9 punten — Beide bronnen hebben vergelijkbaar domeintype (other) maar scoren 9 punten anders</p>
+<p>• <strong>AVG: hoe beveilig ik mijn data op een correcte manier? – Onderzoektips UGent</strong> vs <strong>Privacyverklaring QR Studio – AVG-conforme QR-codegenerator</strong>: verschil 12 punten — Beide bronnen hebben vergelijkbaar domeintype (other) maar scoren 12 punten anders</p>
+<p>• <strong>Privacybeleid op uw website: wat is verplicht volgens de AVG – Law &amp; More</strong> vs <strong>Privacyverklaring QR Studio – AVG-conforme QR-codegenerator</strong>: verschil 9 punten — Beide bronnen hebben vergelijkbaar domeintype (other) maar scoren 9 punten anders</p>
+<p>• <strong>Privacyverklaring QR Studio – AVG-conforme QR-codegenerator</strong> vs <strong>Kamervragen 2019–2020 nr. 629: QR-code op paspoorten en AVG – Officiële bekendmakingen</strong>: verschil 9 punten — Beide bronnen hebben vergelijkbaar domeintype (other) maar scoren 9 punten anders</p>
+<p>• <strong>Privacyverklaring QR Studio – AVG-conforme QR-codegenerator</strong> vs <strong>Privacy by Design - General Data Protection Regulation (GDPR)</strong>: verschil 13 punten — Beide bronnen hebben vergelijkbaar domeintype (other) maar scoren 13 punten anders</p>
+<p>• <strong>Privacyverklaring QR Studio – AVG-conforme QR-codegenerator</strong> vs <strong>Guidelines 4/2019 on Article 25 Data Protection by Design and by Default (EDPB)</strong>: verschil 14 punten — Beide bronnen hebben vergelijkbaar domeintype (other) maar scoren 14 punten anders</p>
+<p>• <strong>Privacyverklaring QR Studio – AVG-conforme QR-codegenerator</strong> vs <strong>Technical Measures for GDPR Compliance: What Exactly Needs to Be Done?</strong>: verschil 10 punten — Beide bronnen hebben vergelijkbaar domeintype (other) maar scoren 10 punten anders</p>
+<p>• <strong>Privacyverklaring QR Studio – AVG-conforme QR-codegenerator</strong> vs <strong>GDPR: A Guide to its Technical and Organisational Measures</strong>: verschil 10 punten — Beide bronnen hebben vergelijkbaar domeintype (other) maar scoren 10 punten anders</p>
+<p>• <strong>Privacyverklaring QR Studio – AVG-conforme QR-codegenerator</strong> vs <strong>What Are GDPR Technical and Organisational Measures?</strong>: verschil 10 punten — Beide bronnen hebben vergelijkbaar domeintype (other) maar scoren 10 punten anders</p>
+<p>• <strong>Privacyverklaring QR Studio – AVG-conforme QR-codegenerator</strong> vs <strong>Technical and Organizational Measures GDPR</strong>: verschil 9 punten — Beide bronnen hebben vergelijkbaar domeintype (other) maar scoren 9 punten anders</p>
+<p>• <strong>Privacyverklaring QR Studio – AVG-conforme QR-codegenerator</strong> vs <strong>Privacy by Design &amp; Default (GDPR): Implementation Guide</strong>: verschil 10 punten — Beide bronnen hebben vergelijkbaar domeintype (other) maar scoren 10 punten anders</p>
+<p>• <strong>Guidelines 4/2019 on Article 25 Data Protection by Design and by Default (EDPB)</strong> vs <strong>Privacy by Design: GDPR Implementation Strategy</strong>: verschil 9 punten — Beide bronnen hebben vergelijkbaar domeintype (other) maar scoren 9 punten anders</p></div>
+      
+      <div class="card"><h2>Synthese Grounding</h2>
+        <p>• <span class="badge badge-warning">warning</span> [gdpr] "boetes die oplopen tot miljoenen euro's" — De bronnen vermelden concrete boetebedragen (€1,2 miljard aan GDPR-boetes in 2023, een boete van €950.000 in 2025), maar geen enkele bron beschrijft expliciet de wettelijke maximumboetes onder de GDPR (tot €20 miljoen of 4% van de wereldwijde jaaromzet). De formulering 'miljoenen euro's' is vaag en wordt niet als wettelijk maximum onderbouwd door de beschikbare bronnen, al illustreren de genoemde bedragen wel dat boetes in de miljoenen kunnen lopen.</p>
+<p>• <span class="badge badge-warning">warning</span> [gdpr] "personeelstraining als organisatorische maatregel" — Personeelstraining wordt wel vermeld in de bron 'GDPR: A Guide to its Technical and Organisational Measures' en 'Technical and Organizational Measures GDPR', maar in de synthese wordt het specifiek opgelijst als onderdeel van de organisatorische maatregelen naast verwerkingsregisters, dataverwerkingsovereenkomsten en audits. De ondersteuning is aanwezig maar indirect; geen enkele bron lijnt exact dezelfde gecombineerde lijst van organisatorische maatregelen uit als de synthese.</p>
+<p>• <span class="badge badge-fail">fail</span> [gdpr] "privacy-bescherming achteraf inbouwen 10 tot 15 keer duurder is dan het van bij het begin te integreren" — Deze specifieke claim staat wel in één van de bronnen ('Privacy by Design: GDPR Implementation Strategy'), maar de synthese zelf maakt deze claim NIET. Dit is dus geen claim in de synthese die gecontroleerd hoeft te worden. Geen actie vereist.</p>
+<p>• <span class="badge badge-warning">warning</span> [gdpr] "niet achteraf" — De claim dat Privacy by Design vereist dat gegevensbescherming 'niet achteraf' wordt ingebouwd, is inhoudelijk correct en wordt ondersteund door meerdere bronnen over artikel 25 GDPR. De formulering 'niet achteraf' als expliciete wettelijke verplichting (i.e., dat achteraf inbouwen verboden is) wordt echter niet letterlijk als zodanig geformuleerd in de beschikbare bronnen; ze beschrijven het als een vereiste bij de ontwerpfase, zonder de negatieve formulering te bevestigen.</p>
+<p>• <span class="badge badge-warning">warning</span> [gdpr] "verwerkingsregisters als organisatorische maatregel conform artikel 32 AVG" — Verwerkingsregisters (ROPA) worden in de bronnen vermeld, maar zijn primair een verplichting onder artikel 30 AVG, niet artikel 32 AVG. De synthese presenteert verwerkingsregisters als onderdeel van de TOM-implementatie op basis van artikel 32 AVG, wat juridisch onnauwkeurig is. Geen van de bronnen koppelt verwerkingsregisters expliciet aan artikel 32 AVG.</p></div>
+      
+    </div>
+  </div>
+  <script>
+    function showTab(id) {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + id).classList.add('active');
+      document.getElementById('btn-' + id).classList.add('active');
+    }
+  </script>
+</body>
+</html>

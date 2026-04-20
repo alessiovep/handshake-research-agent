@@ -4,7 +4,7 @@ import * as path from "path"
 import { ResearchQuery, Source, CRAAPScore, QueryResult } from "./types"
 import { computeLabel } from "./craap"
 
-const MODEL = "claude-sonnet-4-5-20250514"
+const MODEL = "claude-sonnet-4-6"
 
 function extractText(content: Anthropic.ContentBlock[]): string {
   return content

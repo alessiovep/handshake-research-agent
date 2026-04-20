@@ -11,7 +11,7 @@ import {
   Source,
 } from "./types"
 
-const MODEL = "claude-sonnet-4-5-20250514"
+const MODEL = "claude-sonnet-4-6"
 
 function extractText(content: Anthropic.ContentBlock[]): string {
   return content
@@ -383,12 +383,18 @@ export async function runVerification(
   const groundingWarningCount = synthesisGroundingIssues.filter((i) => i.verdict === "warning").length
   const groundingFailCount = synthesisGroundingIssues.filter((i) => i.verdict === "fail").length
 
+  // Normaliseer CRAAP-penalty: vergelijk ratio inconsistenties t.o.v. totaal mogelijke paren
+  const totalSources = results.reduce((sum, r) => sum + r.sources.length, 0)
+  const maxPairs = Math.max(1, (totalSources * (totalSources - 1)) / 2)
+  const craapRatio = craapIssueCount / maxPairs // 0–1
+  const craapPenalty = Math.round(craapRatio * 30) // max 30 punten aftrek
+
   const overallScore = Math.max(
     0,
     100 -
       10 * unreachableCount -
       15 * hallucinationFailCount -
-      5 * craapIssueCount -
+      craapPenalty -
       3 * groundingWarningCount -
       8 * groundingFailCount
   )
